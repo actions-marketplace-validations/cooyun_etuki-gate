@@ -23,7 +23,12 @@ runs:
   steps:
     - name: Run 12 Deterministic Self-Test Vectors
       shell: bash
-      run: node ${{ github.action_path }}/etuki-gate.mjs --test
+      run: node "$GITHUB_ACTION_PATH/etuki-gate.mjs" --test
     - name: Evaluate Workload Policy Gate
       shell: bash
-      run: node ${{ github.action_path }}/etuki-gate.mjs --model "${{ inputs.model }}" --in "${{ inputs.in_tokens }}" --out "${{ inputs.out_tokens }}" --req-id "${{ inputs.req_id }}" --pre-tokenized
+      env:
+        ETUKI_MODEL: ${{ inputs.model }}
+        ETUKI_IN: ${{ inputs.in_tokens }}
+        ETUKI_OUT: ${{ inputs.out_tokens }}
+        ETUKI_REQUEST: ${{ inputs.req_id }}
+      run: node "$GITHUB_ACTION_PATH/etuki-gate.mjs" --model "$ETUKI_MODEL" --in "$ETUKI_IN" --out "$ETUKI_OUT" --req-id "$ETUKI_REQUEST" --pre-tokenized

@@ -9,7 +9,8 @@
   },
   "remotes": [
     {
-      "type": "streamable-http"
+      "type": "streamable-http",
+      "url": "https://www.etuki.com/api/v1/mcp"
     }
   ]
 }
